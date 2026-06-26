@@ -1,0 +1,67 @@
+/* Theme Transitions & Custom Scrollbar Overrides */
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+/* Base styling for scrollbar optimization in dark modes */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B132B;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #0B132B;
+}
+
+body:not(.dark) ::-webkit-scrollbar-track {
+    background: #F0F4F8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1E90FF;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00EBFF;
+}
+
+/* Webkit Smooth Transition Engine */
+body, nav, footer, div, button, a, h1, h2, h3, p, span, ul, li {
+    transition-property: background-color, border-color, text-color, fill, stroke, transform, opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 250ms;
+}
+
+/* UI Card Hover Glow Systems */
+.course-card-glow {
+    position: relative;
+    cursor: pointer;
+}
+.course-card-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    padding: 1.5px;
+    background: linear-gradient(to bottom left, #00EBFF, transparent, #1E90FF);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.course-card-glow:hover::after {
+    opacity: 0.5;
+}
+
+/* Modal Open state optimization preventing screen twitch */
+body.modal-open {
+    overflow: hidden;
+}
